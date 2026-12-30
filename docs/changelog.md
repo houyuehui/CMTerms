@@ -36,3 +36,11 @@
   - 页脚写明数据出处链接与 DOI，并注明「本数据无记录」不代表原出版物未收录
 - **怎么验证的**：无头 Chrome（免安装，用本机已装 Chrome）按 390×660 与 1280×900 两个视口加载本地文件并截图，确认：数据加载 8975 条；「诊断」3 条、「zhen duan」4 条、「diagnosis」9 条，首条均为「诊断」；手机视口 `scrollWidth = 390`，无横向溢出；输入框与查询按钮完整显示。
 - **测试环境**：仅 Chrome；未测 Safari / Firefox / 真实手机 / GitHub Pages；正式自动测试留到阶段 4。
+
+## 2026-12-30 · 部署前准备（GitHub Pages）
+
+- **为什么改**：委托方要部署到 GitHub Pages，先在本机把仓库准备好；**未执行任何 push，也未发布**。
+- **改了哪些文件**（新增）：`README.md`（项目说明、数据来源、再生成方法、Pages 设置说明）、`.gitignore`（排除 `.workbuddy/`、`.tmp/` 等内部文件）、`.nojekyll`、`.gitattributes`（CSV 与 terms.js 按字节原样保存，避免换行符被自动转换）。已执行 `git init -b main` 并暂存全部文件，**尚未提交**（本机未配置 Git 提交者姓名邮箱，等委托方提供）。
+- **验证**：`git status` 显示 12 个文件已暂存；`git check-attr text` 确认两个数据文件不转换换行；未联网、未推送、未登录任何账号。
+- **未完成**：阶段 4 自动测试尚未进行；push 与 GitHub Pages 开启需委托方操作或明确授权并在其终端完成。
+- **补充（同日）**：按委托方提供的信息设置仓库级提交者 `houyuehui <houyuehui@users.noreply.github.com>`，提交 `792aff7`（第一版 12 个文件），远程地址设为 `https://github.com/houyuehui/CMTerms.git`。`push` 与开启 Pages 由委托方在其终端完成，本机未联网推送。
