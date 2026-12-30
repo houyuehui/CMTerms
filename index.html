@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中医术语查询</title>
+  <meta name="description" content="中医术语中文、繁体、拼音、英文译名对照查询（纯静态页面）">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="site-header">
+      <h1>中医术语查询</h1>
+      <p class="subtitle">支持中文简体、繁体、拼音、英文查询，英文译名按来源分行对照</p>
+    </header>
+
+    <main>
+      <!-- 搜索区：输入框 + 查询按钮 -->
+      <form id="search-form" class="search-form" role="search" autocomplete="off">
+        <label class="visually-hidden" for="q">输入要查询的术语</label>
+        <input id="q" name="q" type="search" inputmode="search" enterkeyhint="search"
+               placeholder="输入中文、繁体、拼音或英文，如：诊断 / 診斷 / zhen duan / diagnosis"
+               autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="submit" id="search-btn">查询</button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <!-- 结果列表：由 js/app.js 逐张卡片生成 -->
+      <section id="results" class="results" aria-label="查询结果"></section>
+
+      <div class="more-wrap">
+        <button type="button" id="more" class="more-btn" hidden>显示更多</button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="source">数据出处：<a href="https://www.sciengine.com/CSD/doi/10.11922/csdata.2021.0009.zh" target="_blank" rel="noopener noreferrer">中国科学数据 · DOI: 10.11922/csdata.2021.0009.zh</a></p>
+      <p class="note">说明：页面上显示「本数据无记录」处，表示本数据集没有收录该项信息，不代表原出版物没有收录。</p>
+      <p class="note">本页面为纯静态查询工具，不联网上传任何输入内容。</p>
+    </footer>
+
+  </div>
+
+  <noscript>
+    <p style="text-align:center;padding:16px;">本页面需要浏览器启用 JavaScript 才能查询。</p>
+  </noscript>
+
+  <!-- 网页数据（由 tools/build_terms.py 生成，请勿手改） -->
+  <script src="data/terms.js"></script>
+  <!-- 页面脚本 -->
+  <script src="js/app.js"></script>
+</body>
+</html>
